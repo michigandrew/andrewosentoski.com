@@ -23,11 +23,16 @@
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ $assets }}/article.css">
 </head>
 <body>
 <main>
+{{- /* Same name and menu as the blog's own header (menu.main in hugo.toml). */}}
+<nav class="site" aria-label="Site">
+ <a class="name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+ <span>{{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}</span>
+</nav>
 <header>
  {{ with .Params.kicker }}<p class="kick">{{ . }}</p>{{ end }}
  <h1>{{ .Params.headline | default .Title }}</h1>

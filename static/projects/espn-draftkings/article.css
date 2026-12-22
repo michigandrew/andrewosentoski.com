@@ -1,22 +1,27 @@
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#121212);--ink:light-dark(#121212,#ececec);--soft:light-dark(#5a5a5a,#a8a8a8);--rule:light-dark(#dcdcdc,#333);
- --track:light-dark(#f1f1ef,#1d1d1d);--hi:light-dark(#d0021b,#ff5a5f);--bar:light-dark(#9b9b9b,#6c6c6c);
- --ticker:light-dark(#257de0,#338ced);--sign:light-dark(#f47230,#e76624);--graphic:light-dark(#00b894,#00a888);--talk:light-dark(#f2a600,#d28e05);--commercial:light-dark(#ee7fac,#e24d8b);
- --other:light-dark(#c2c2c2,#4c4c4c);--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Colors follow the blog theme (layouts/partials/custom_head.html): warm cream, near-black navy, green accent,
+   no dark mode. The five chart colors were picked to stay apart on cream, including for color-blind readers. */
+:root{color-scheme:light;
+ --bg:#faf6ef;--ink:#232333;--soft:#5d5a63;--rule:#ddd3c0;
+ --track:#efe7d8;--hi:#1a7431;--bar:#a59b88;
+ --ticker:#208de6;--sign:#c13715;--graphic:#217e68;--talk:#bd890f;--commercial:#da51a8;
+ --other:#c9bfad;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{padding:0 max(16px,4vw)}
 .col{max-width:720px;margin:0 auto}
 .wide{max-width:1080px;margin:0 auto}
-header{padding:clamp(36px,7vw,88px) 0 18px;text-align:center}
+.site{max-width:720px;margin:0 auto;padding:28px 0 20px;border-bottom:3px dotted var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;font:400 15px/1.5 "Roboto Mono",monospace}
+.site .name{font-weight:700;font-size:20px;border-bottom:0}.site .name:hover{background:none;color:inherit}
+.site span{display:flex;gap:16px}
+header{padding:clamp(32px,5vw,60px) 0 18px;text-align:center}
 .kick{font:600 14px/1.3 var(--sans);color:var(--hi);margin:0 0 18px}
 h1{font:500 clamp(34px,5.4vw,58px)/1.04 var(--serif);letter-spacing:-.01em;margin:0 auto 20px;max-width:900px}
 .dek{font:400 clamp(19px,2.1vw,23px)/1.4 var(--serif);color:var(--soft);max-width:700px;margin:0 auto 22px}
 .by{font:500 14px/1.4 var(--sans);color:var(--soft);margin:0}
 .by b{color:var(--ink);font-weight:600}
 h2{font:600 clamp(24px,3vw,32px)/1.15 var(--serif);margin:64px 0 16px}
+.col>h1{margin:80px 0 20px}.col>p:first-child{margin-top:22px}
 p{margin:0 0 20px}
 .lede::first-letter{float:left;font:500 76px/.8 var(--serif);margin:8px 10px 0 0}
 figure,figure.wide{margin:44px auto 52px}
@@ -135,7 +140,11 @@ blockquote cite{font:500 14px/1.4 var(--sans);font-style:normal;color:var(--soft
 .card .cap{min-height:4.3em}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13.5px/1.35 var(--sans);padding:7px 10px;border-radius:4px;max-width:260px;opacity:0;transition:opacity .1s;z-index:9}
 footer{height:80px}
-main a{color:inherit;text-decoration-color:var(--hi);text-underline-offset:2px}
+main a{color:inherit;text-decoration:none;border-bottom:3px solid var(--hi)}
+main a:hover{background:var(--hi);color:#fff}
+.by a{border-bottom:0}.by a:hover{background:none;color:inherit}
+header::after,footer::before{content:"";display:block;max-width:720px;margin:36px auto 0;border-top:3px dotted var(--ink)}
+footer::before{margin:0 auto 25px}
 .tgl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font:400 14px/1.3 var(--sans);color:var(--soft);margin:0 0 14px}
 .tgl button{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0;min-height:44px;font:600 15px/1 var(--sans);color:var(--ink);cursor:pointer}
 .tgl button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
@@ -153,7 +162,7 @@ body.nt .w,body:not(.nt) .n{display:none!important}
 .ftitle.center,.fsub.center{text-align:center}
 #ops-wrap .pe-key:first-of-type{margin-left:0}
 /* what we recorded: one row per day, 8 a.m. to 2 a.m. ET */
-:root{--rec-daily:light-dark(#7a4fd0,#9a74ea);--rec-studio:light-dark(#1e93a8,#2a9cb2);--rec-game:light-dark(#b0832a,#bd8a2c)}
+:root{--rec-daily:#7a4fd0;--rec-studio:#1e93a8;--rec-game:#b0832a}
 .rc-daily{background:var(--rec-daily)}.rc-studio{background:var(--rec-studio)}.rc-game{background:var(--rec-game)}
 .rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
 .rec .rd{font:500 12.5px/1 var(--sans);color:var(--soft);white-space:nowrap;text-align:right}
@@ -166,9 +175,9 @@ body.nt .w,body:not(.nt) .n{display:none!important}
 @media(max-width:560px){.rec .rax span:nth-child(even){display:none}}
 .method h3{font:700 15.5px/1.3 var(--sans);margin:26px 0 8px}
 .col table{width:100%;border-collapse:collapse;font:400 14px/1.45 var(--sans);margin:8px 0 22px;border:1px solid var(--rule)}
-.col th{text-align:left;font-weight:700;background:rgba(127,127,127,.08);border:1px solid var(--rule);border-bottom:1px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+.col th{text-align:left;font-weight:700;background:var(--track);border:1px solid var(--rule);border-bottom:1px solid var(--ink);padding:8px 10px;vertical-align:bottom}
 .col td{border:1px solid var(--rule);padding:8px 10px;vertical-align:top}
-.col tbody tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.col tbody tr:nth-child(even) td{background:rgba(239,231,216,.45)}
 .col td[style*="right"],.col th[style*="right"]{font-variant-numeric:tabular-nums}
 @media(max-width:560px){.col table{font-size:12.5px;display:block;overflow-x:auto}.col th,.col td{padding:6px 7px}}
 #picks{grid-template-columns:repeat(2,minmax(0,1fr))}
