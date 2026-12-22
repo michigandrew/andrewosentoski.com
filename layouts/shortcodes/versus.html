@@ -1,0 +1,7 @@
+{{- /* Two big numbers side by side (the Players Era comparison). Put two {{< stat >}} inside; class="hot" on the highlighted one. */ -}}
+</div>
+<figure class="wide">
+{{- if eq (.Get "switch") "true" }}{{ partial "ticker-switch.html" . }}{{ end }}
+<div class="vs">{{ .Inner }}</div>
+</figure>
+<div class="col">

@@ -1,0 +1,6 @@
+{{- /* A row of big numbers; put {{< stat >}} shortcodes inside. switch="true" adds the ticker switch under it. class="three" for a three-across row. label="..." puts a small heading over the row; class="first" tightens the gap to a following labeled row. */ -}}
+</div>
+{{- with .Get "label" }}<div class="wide statlab">{{ . }}</div>{{ end }}
+<div class="wide stats{{ with .Get "class" }} {{ . }}{{ end }}"{{ with .Get "id" }} id="{{ . }}"{{ end }}>{{ .Inner }}</div>
+{{- if eq (.Get "switch") "true" }}<div class="wide" style="margin-top:-38px">{{ partial "ticker-switch.html" . }}</div>{{ end }}
+<div class="col">

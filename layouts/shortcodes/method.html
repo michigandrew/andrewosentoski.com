@@ -1,0 +1,4 @@
+{{- /* The methodology box at the end. Write ordinary Markdown inside. */ -}}
+<section class="method">
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</section>

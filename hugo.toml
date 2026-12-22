@@ -21,3 +21,6 @@ theme = "hugo-bearblog"
 
 [markup.goldmark.renderer]
   unsafe = true   # allow occasional raw HTML in markdown (e.g. an <img>)
+
+[markup.goldmark.parser.attribute]
+  block = true    # lets a {.class} line after a paragraph style it (used by the ESPN article)

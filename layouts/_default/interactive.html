@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{{- /*
+  Standalone layout for a long-form interactive article.
+  The text lives in the page's Markdown; charts, clips and the ticker switch
+  are shortcodes (layouts/shortcodes). Styles, script and data come from
+  static/<assets>/: article.css, data.js, article.js.
+  [[with ticker|without ticker]] anywhere in the text becomes a pair of spans
+  that the "Count the ticker" switch flips between.
+*/ -}}
+{{- $assets := .Params.assets | relURL -}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} | {{ site.Title }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ with .Params.summary }}<meta name="description" content="{{ . | plainify }}">{{ end }}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ .Params.headline | default .Title }}">
+{{ with .Params.summary }}<meta property="og:description" content="{{ . | plainify }}">{{ end }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:card" content="summary_large_image">{{ end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ $assets }}/article.css">
+</head>
+<body>
+<main>
+<header>
+ {{ with .Params.kicker }}<p class="kick">{{ . }}</p>{{ end }}
+ <h1>{{ .Params.headline | default .Title }}</h1>
+ {{ with .Params.dek }}<p class="dek">{{ . | $.RenderString }}</p>{{ end }}
+ <p class="by"><b><a href="{{ "/" | relURL }}" style="text-decoration:none">{{ site.Title }}</a></b> &nbsp;·&nbsp; {{ .Date.Format "Jan. 2, 2006" }}{{ with .Params.coverage }} &nbsp;·&nbsp; {{ . }}{{ end }}</p>
+</header>
+<div class="col">
+{{- /* A {.class} tag at the end of a paragraph (where Prettier's reflow puts it) styles that paragraph. */ -}}
+{{- $c := .Content | replaceRE `<p>((?:[^<]|<[^/]|</[^p])*?)\s*\{\.([a-z]+)(?:\s+\.([a-z]+))?\}</p>` `<p class="$2 $3">$1</p>` -}}
+{{ $c | replaceRE `\[\[([^|\]]*)\|([^\]]*)\]\]` `<span class="w">$1</span><span class="n">$2</span>` | safeHTML }}
+</div>
+<footer style="height:auto;padding:24px 0 80px;text-align:center;font:500 14px/1.4 var(--sans);color:var(--soft)"><a href="{{ "/" | relURL }}">{{ site.Title }}</a> &nbsp;·&nbsp; <a href="{{ "/projects/" | relURL }}">More projects</a></footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="{{ $assets }}/data.js"></script>
+<script src="{{ $assets }}/article.js"></script>
+</body>
+</html>

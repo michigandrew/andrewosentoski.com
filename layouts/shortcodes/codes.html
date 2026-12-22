@@ -1,0 +1,3 @@
+{{- /* The promo-code chips. The inner text is the note under them. */ -}}
+<div class="codes" id="codes"></div>
+<p class="note">{{ trim .Inner " \n" | .Page.RenderString }}</p>

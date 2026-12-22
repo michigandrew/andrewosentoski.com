@@ -1,0 +1,37 @@
+{{- /* A full-width chart. id picks which chart; title, sub = headings; the inner text is the caption. switch="true" adds the ticker switch. */ -}}
+{{- $id := .Get "id" -}}
+{{- $bodies := dict
+  "strips"  `<div class="legend" id="legend"></div><div id="strips"></div>`
+  "dkstack" `<div class="stack100" id="dkstack"></div><div class="stacklab" id="dkstacklab"></div>`
+  "gallery" `<div class="gal" id="gal"></div>`
+  "picks"   `<div class="gal" id="picks"></div>`
+  "tdclip"  `<div class="gal" id="tdclip"></div>`
+  "runs"    `<div class="legend" id="runlegend"></div><div class="runs" id="runs"></div>`
+  "mcafeecut" `<div class="gal solo" id="mcafeecut"></div>`
+  "daycut"    `<div class="gal solo" id="daycut"></div>`
+  "promocut"  `<div class="gal solo" id="promocut"></div>`
+  "logocut"   `<div class="gal solo" id="logocut"></div>`
+  "adwall"    `<div class="gal wide" id="adwall"></div>`
+  "otherwall" `<div class="gal wide" id="otherwall"></div>`
+  "dkshows" `<div class="legend" id="dklegend" style="justify-content:flex-start"></div><div class="blist dkshow" id="dkshows"></div>`
+  "ads"     `<div class="blist" id="ads" style="max-width:640px"></div>`
+  "crawl"   `<div class="crawl" aria-label="Examples of betting lines from the ticker"><div class="run" id="crawl"></div></div>`
+  "stack"   `<div class="stack100" id="stack"></div><div class="stacklab" id="stacklab"></div>`
+  "pairs"   `<div class="pairs" id="pairs"></div>`
+  "cols"    `<div class="cols" id="cols"></div><div class="colax" id="colax"></div>`
+  "ops"     `<div class="blist" id="ops"></div>`
+  "recorded" `<div class="legend" id="reclegend" style="justify-content:flex-start"></div><div class="rec" id="rec"></div>`
+-}}
+{{- $body := index $bodies $id -}}
+{{- if not $body }}{{ errorf "chart: unknown id %q in %s" $id .Position }}{{ end -}}
+{{- $figid := index (dict "strips" "strips-fig" "gallery" "gallery") $id -}}
+{{- $center := eq $id "strips" -}}
+</div>
+<figure class="wide"{{ with $figid }} id="{{ . }}"{{ end }}>
+{{- with .Get "title" }}<p class="ftitle{{ if $center }} center{{ end }}">{{ . | $.Page.RenderString }}</p>{{ end }}
+{{- with .Get "sub" }}<p class="fsub{{ if $center }} center{{ end }}">{{ . | $.Page.RenderString }}{{ if eq $id "ops" }}<br><span class="pe-key" style="margin-left:0"><i></i>Players Era broadcasts</span> <span class="pe-key"><i class="o"></i>Everything else</span>{{ end }}</p>{{ end }}
+{{- if eq (.Get "switch") "true" }}{{ partial "ticker-switch.html" . }}{{ end }}
+{{ $body | safeHTML }}
+{{- with trim .Inner " \n" }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end }}
+</figure>
+<div class="col">

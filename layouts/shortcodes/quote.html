@@ -1,0 +1,2 @@
+{{- /* A pull quote. The inner text is the quote (no quotation marks needed); cite="..." is the source line. */ -}}
+<blockquote><p>{{ trim .Inner " \n" | .Page.RenderString }}</p><cite>{{ .Get "cite" | .Page.RenderString }}</cite></blockquote>

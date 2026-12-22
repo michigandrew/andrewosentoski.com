@@ -1,0 +1,2 @@
+{{- /* One big number: value="..." (red="true" to color it); the inner text is the caption under it. */ -}}
+<div{{ with .Get "class" }} class="{{ . }}"{{ end }}><b{{ if eq (.Get "red") "true" }} class="r"{{ end }}>{{ .Get "value" | safeHTML }}</b><span>{{ trim .Inner " \n" | .Page.RenderString }}</span></div>
